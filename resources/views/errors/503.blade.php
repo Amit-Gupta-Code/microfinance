@@ -1,0 +1,5 @@
+@extends('errors.minimal')
+@section('code', '503')
+@section('hi', 'रखरखाव चल रहा है')
+@section('message', __('Under maintenance.'))
+@section('help', __('Please try again shortly.'))

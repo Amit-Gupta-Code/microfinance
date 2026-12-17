@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>@yield('code') · Apna Finance</title>
+<style>body{margin:0;font-family:system-ui,'Noto Sans Devanagari',sans-serif;background:#0f1a35;color:#e2e8f0;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:1rem}.b{max-width:28rem;text-align:center}.c{font-size:4rem;font-weight:800;color:#34d399}h1{font-size:1.25rem;margin:.5rem 0}p{color:#94a3b8}a{display:inline-block;margin-top:1rem;background:#10b981;color:#0f1a35;padding:.6rem 1.2rem;border-radius:.75rem;font-weight:600;text-decoration:none}</style></head>
+<body><div class="b"><div class="c">@yield('code')</div><h1>@yield('hi')</h1><h1>@yield('message')</h1><p>@yield('help')</p><a href="{{ url('/dashboard') }}">डैशबोर्ड / Dashboard</a></div></body></html>

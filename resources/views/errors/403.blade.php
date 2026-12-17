@@ -1,0 +1,5 @@
+@extends('errors.minimal')
+@section('code', '403')
+@section('hi', 'अनुमति नहीं है')
+@section('message', __('You do not have permission to view this page.'))
+@section('help', __('Ask the owner if you need access.'))

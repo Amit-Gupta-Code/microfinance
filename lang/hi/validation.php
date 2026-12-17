@@ -1,0 +1,82 @@
+<?php
+
+/**
+ * Hindi validation messages (simple wording for field use). Field names come from the
+ * "attributes" list below, otherwise the English field name is shown.
+ */
+return [
+    'accepted' => ':attribute स्वीकार करना जरूरी है।',
+    'after' => ':attribute, :date के बाद की तारीख होनी चाहिए।',
+    'after_or_equal' => ':attribute, :date या उसके बाद की तारीख होनी चाहिए।',
+    'alpha_dash' => ':attribute में केवल अक्षर, अंक, डैश और अंडरस्कोर हो सकते हैं।',
+    'array' => ':attribute एक सूची होनी चाहिए।',
+    'before' => ':attribute, :date से पहले की तारीख होनी चाहिए।',
+    'before_or_equal' => ':attribute, :date या उससे पहले की तारीख होनी चाहिए।',
+    'between' => [
+        'numeric' => ':attribute :min और :max के बीच होना चाहिए।',
+        'file' => ':attribute :min और :max KB के बीच होना चाहिए।',
+        'string' => ':attribute :min से :max अक्षरों के बीच होना चाहिए।',
+        'array' => ':attribute में :min से :max चीजें होनी चाहिए।',
+    ],
+    'boolean' => ':attribute हां या नहीं होना चाहिए।',
+    'confirmed' => ':attribute की पुष्टि मेल नहीं खाती।',
+    'current_password' => 'पासवर्ड गलत है।',
+    'date' => ':attribute सही तारीख नहीं है।',
+    'date_format' => ':attribute का प्रारूप :format होना चाहिए।',
+    'different' => ':attribute और :other अलग होने चाहिए।',
+    'digits' => ':attribute :digits अंकों का होना चाहिए।',
+    'digits_between' => ':attribute :min से :max अंकों का होना चाहिए।',
+    'email' => ':attribute सही ईमेल पता होना चाहिए।',
+    'exists' => 'चुना गया :attribute मान्य नहीं है।',
+    'file' => ':attribute एक फाइल होनी चाहिए।',
+    'gt' => ['numeric' => ':attribute :value से ज्यादा होना चाहिए।'],
+    'gte' => ['numeric' => ':attribute :value या उससे ज्यादा होना चाहिए।'],
+    'image' => ':attribute एक तस्वीर होनी चाहिए।',
+    'in' => 'चुना गया :attribute मान्य नहीं है।',
+    'integer' => ':attribute पूर्ण संख्या होनी चाहिए।',
+    'lt' => ['numeric' => ':attribute :value से कम होना चाहिए।'],
+    'lte' => ['numeric' => ':attribute :value या उससे कम होना चाहिए।'],
+    'max' => [
+        'numeric' => ':attribute :max से ज्यादा नहीं हो सकता।',
+        'file' => ':attribute :max KB से बड़ी नहीं हो सकती।',
+        'string' => ':attribute :max अक्षरों से ज्यादा नहीं हो सकता।',
+        'array' => ':attribute में :max से ज्यादा चीजें नहीं हो सकतीं।',
+    ],
+    'mimes' => ':attribute इस प्रकार की फाइल होनी चाहिए: :values।',
+    'mimetypes' => ':attribute इस प्रकार की फाइल होनी चाहिए: :values।',
+    'min' => [
+        'numeric' => ':attribute कम से कम :min होना चाहिए।',
+        'file' => ':attribute कम से कम :min KB होनी चाहिए।',
+        'string' => ':attribute कम से कम :min अक्षरों का होना चाहिए।',
+        'array' => ':attribute में कम से कम :min चीजें होनी चाहिए।',
+    ],
+    'numeric' => ':attribute एक संख्या होनी चाहिए।',
+    'password' => [
+        'letters' => ':attribute में कम से कम एक अक्षर होना चाहिए।',
+        'mixed' => ':attribute में कम से कम एक बड़ा और एक छोटा अक्षर होना चाहिए।',
+        'numbers' => ':attribute में कम से कम एक अंक होना चाहिए।',
+        'symbols' => ':attribute में कम से कम एक चिन्ह होना चाहिए।',
+        'uncompromised' => 'यह :attribute डेटा लीक में पाया गया है। दूसरा :attribute चुनें।',
+    ],
+    'regex' => ':attribute का प्रारूप सही नहीं है।',
+    'required' => ':attribute भरना जरूरी है।',
+    'required_if' => 'जब :other :value हो तो :attribute भरना जरूरी है।',
+    'required_with' => 'जब :values दिया हो तो :attribute भरना जरूरी है।',
+    'same' => ':attribute और :other मेल खाने चाहिए।',
+    'size' => [
+        'numeric' => ':attribute :size होना चाहिए।',
+        'string' => ':attribute :size अक्षरों का होना चाहिए।',
+    ],
+    'string' => ':attribute टेक्स्ट होना चाहिए।',
+    'unique' => 'यह :attribute पहले से उपयोग में है।',
+    'uploaded' => ':attribute अपलोड नहीं हो सकी।',
+
+    'attributes' => [
+        'full_name' => 'पूरा नाम', 'name' => 'नाम', 'mobile' => 'मोबाइल', 'email' => 'ईमेल', 'password' => 'पासवर्ड',
+        'date_of_birth' => 'जन्म तिथि', 'gender' => 'लिंग', 'village' => 'गांव', 'district' => 'जिला', 'pincode' => 'पिन कोड',
+        'amount' => 'रकम', 'principal' => 'मूलधन', 'interest_rate' => 'ब्याज दर', 'duration_value' => 'अवधि',
+        'start_date' => 'शुरू की तारीख', 'received_on' => 'प्राप्ति की तारीख', 'expense_date' => 'खर्च की तारीख',
+        'cash_account_id' => 'नकद खाता', 'reason' => 'कारण', 'description' => 'विवरण', 'aadhaar_last4' => 'आधार के आखिरी 4 अंक',
+        'document' => 'दस्तावेज', 'file' => 'फाइल', 'proof' => 'सबूत', 'consent_confirmed' => 'सहमति', 'read_aloud' => 'पढ़कर सुनाने की पुष्टि',
+    ],
+];

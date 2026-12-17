@@ -1,0 +1,5 @@
+@extends('errors.minimal')
+@section('code', '500')
+@section('hi', 'कुछ गड़बड़ हुई')
+@section('message', __('Something went wrong.'))
+@section('help', __('No data was changed if the action did not finish. Please try again or contact the owner.'))

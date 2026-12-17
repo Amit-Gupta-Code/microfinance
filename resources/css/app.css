@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+@import '@fontsource/hind/400.css';
+@import '@fontsource/hind/500.css';
+@import '@fontsource/hind/600.css';
+@import '@fontsource/hind/700.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js';
+@source '../../app';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Hind', 'Noto Sans Devanagari', 'Mangal', ui-sans-serif, system-ui, sans-serif;
+    --color-navy-50: #eef2fb;
+    --color-navy-100: #d9e1f5;
+    --color-navy-200: #b3c2e8;
+    --color-navy-300: #8aa0d6;
+    --color-navy-400: #5f79bd;
+    --color-navy-500: #3f5aa3;
+    --color-navy-600: #2d4383;
+    --color-navy-700: #213266;
+    --color-navy-800: #172447;
+    --color-navy-900: #0f1a35;
+    --color-navy-950: #0a1226;
+}
+
+@layer base {
+    html { -webkit-tap-highlight-color: transparent; }
+    body { @apply bg-slate-100 text-slate-800 antialiased dark:bg-navy-950 dark:text-slate-200; }
+    [x-cloak] { display: none !important; }
+    .num { font-variant-numeric: tabular-nums; }
+}
+
+@utility btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+}
+
+@layer components {
+    .card { @apply rounded-2xl border border-slate-200/70 bg-white shadow-sm dark:border-navy-800 dark:bg-navy-900; }
+    .card-pad { @apply p-4 sm:p-5; }
+    .card-title { @apply text-base font-semibold text-slate-800 dark:text-slate-100; }
+
+    .btn-primary { @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-500; }
+    .btn-navy { @apply btn bg-navy-800 text-white hover:bg-navy-700 focus-visible:ring-navy-500; }
+    .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-navy-700 dark:bg-navy-800 dark:text-slate-200 dark:hover:bg-navy-700; }
+    .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500; }
+    .btn-sm { @apply min-h-8 px-3 py-1.5 text-xs; }
+
+    .label { @apply mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300; }
+    .input { @apply block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-[15px] text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 focus:outline-none dark:border-navy-700 dark:bg-navy-950 dark:text-slate-100; }
+    .input-error { @apply border-red-400 focus:border-red-500 focus:ring-red-500/30; }
+    .help { @apply mt-1 text-xs text-slate-500 dark:text-slate-400; }
+    .error { @apply mt-1 text-xs font-medium text-red-600; }
+
+    .table-wrap { @apply overflow-x-auto rounded-xl border border-slate-200 dark:border-navy-800; }
+    .table { @apply min-w-full divide-y divide-slate-200 text-sm dark:divide-navy-800; }
+    .table thead th { @apply bg-slate-50 px-3 py-2.5 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase dark:bg-navy-950 dark:text-slate-400; }
+    .table tbody td { @apply px-3 py-2.5 align-top text-slate-700 dark:text-slate-300; }
+    .table tbody tr { @apply bg-white hover:bg-slate-50/70 dark:bg-navy-900 dark:hover:bg-navy-800/60; }
+    .table tfoot td { @apply bg-slate-50 px-3 py-2.5 font-semibold dark:bg-navy-950; }
+
+    .badge-green { @apply badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300; }
+    .badge-red { @apply badge bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300; }
+    .badge-blue { @apply badge bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300; }
+    .badge-amber { @apply badge bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300; }
+    .badge-orange { @apply badge bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300; }
+    .badge-purple { @apply badge bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300; }
+    .badge-slate { @apply badge bg-slate-100 text-slate-700 dark:bg-navy-800 dark:text-slate-300; }
+    .badge-navy { @apply badge bg-navy-800 text-white dark:bg-navy-700; }
+    .badge-gray { @apply badge bg-slate-200 text-slate-500 dark:bg-navy-800 dark:text-slate-400; }
+
+    .nav-link { @apply flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-medium text-navy-100/80 transition hover:bg-white/10 hover:text-white; }
+    .nav-link.active { @apply bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/20; }
+
+    .tab { @apply -mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium whitespace-nowrap text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100; }
+    .tab.active { @apply border-emerald-600 text-emerald-700 dark:text-emerald-400; }
+
+    .dl { @apply grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2; }
+    .dl dt { @apply text-slate-500 dark:text-slate-400; }
+    .dl dd { @apply font-medium text-slate-800 dark:text-slate-100; }
+
+    .notice { @apply flex gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-200; }
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .card { box-shadow: none !important; border-color: #ccc !important; }
+    .print-full { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+}

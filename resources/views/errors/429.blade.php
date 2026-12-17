@@ -1,0 +1,5 @@
+@extends('errors.minimal')
+@section('code', '429')
+@section('hi', 'बहुत अधिक प्रयास')
+@section('message', __('Too many attempts.'))
+@section('help', __('Please wait a minute and try again.'))

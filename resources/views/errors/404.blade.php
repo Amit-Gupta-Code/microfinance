@@ -1,0 +1,5 @@
+@extends('errors.minimal')
+@section('code', '404')
+@section('hi', 'पेज नहीं मिला')
+@section('message', __('Page not found.'))
+@section('help', __('The record may not exist or you may not have access to it.'))

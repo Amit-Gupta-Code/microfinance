@@ -1,0 +1,5 @@
+@extends('errors.minimal')
+@section('code', '419')
+@section('hi', 'सत्र समाप्त')
+@section('message', __('Your session expired.'))
+@section('help', __('Please go back, refresh the page and try again.'))

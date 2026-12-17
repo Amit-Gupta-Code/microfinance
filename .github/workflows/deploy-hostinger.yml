@@ -1,0 +1,95 @@
+# Apna Finance — Continuous Deployment to Hostinger (Business / shared hosting) over SSH.
+#
+# Builds everything in CI (Hostinger has no Node.js), uploads a release with rsync, then runs
+# deploy/hostinger/remote-deploy.sh on the server: pre-deploy encrypted backup, non-destructive
+# migrations, caches, atomic switch of the "current" symlink, and rollback-friendly release folders.
+#
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   HOSTINGER_SSH_HOST      e.g. 153.92.x.x  (hPanel → Advanced → SSH Access)
+#   HOSTINGER_SSH_PORT      65002
+#   HOSTINGER_SSH_USER      e.g. u123456789
+#   HOSTINGER_SSH_KEY       private key whose public key is added in hPanel → SSH Access → SSH keys
+#   HOSTINGER_APP_PATH      e.g. /home/u123456789/domains/example.com/apna-finance
+# Optional repository variable:
+#   HOSTINGER_PHP           PHP CLI binary on the server (default: php). e.g. /opt/alt/php84/usr/bin/php
+name: Deploy to Hostinger
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, bcmath, gd, zip, intl, exif
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build release (production dependencies + assets)
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-progress
+          npm ci --no-audit --no-fund
+          npm run build
+          rm -rf node_modules tests .github .php .pnotes storage/logs/* public/hot
+          echo "${GITHUB_SHA}" > REVISION
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload release
+        env:
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          APP_PATH: ${{ secrets.HOSTINGER_APP_PATH }}
+        run: |
+          RELEASE="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          echo "RELEASE=$RELEASE" >> "$GITHUB_ENV"
+          SSH="ssh -i ~/.ssh/id_deploy -p $SSH_PORT"
+          $SSH "$SSH_USER@$SSH_HOST" "mkdir -p '$APP_PATH/releases/$RELEASE'"
+          rsync -az --delete -e "$SSH" \
+            --exclude='.env' --exclude='.env.*' --exclude='/storage' --exclude='.git' \
+            ./ "$SSH_USER@$SSH_HOST:$APP_PATH/releases/$RELEASE/"
+          rsync -az -e "$SSH" storage/ "$SSH_USER@$SSH_HOST:$APP_PATH/releases/$RELEASE/storage-skeleton/"
+
+      - name: Activate release
+        env:
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          APP_PATH: ${{ secrets.HOSTINGER_APP_PATH }}
+          PHP_BIN: ${{ vars.HOSTINGER_PHP || 'php' }}
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
+            "PHP_BIN='$PHP_BIN' bash '$APP_PATH/releases/$RELEASE/deploy/hostinger/remote-deploy.sh' '$APP_PATH' '$RELEASE'"
